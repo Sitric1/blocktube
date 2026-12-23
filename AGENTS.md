@@ -151,3 +151,17 @@ Both `platform/firefox/manifest.json` and `platform/firefox_selfhosted/manifest.
 ESLint extends `airbnb-base` with `max-len` 100; `'use strict'` required at global scope.
 Keep `inject.js`'s page-world code free of any `chrome.*` API use — only `content_script.js`
 may touch extension APIs.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live as GitHub issues in Sitric1/blocktube, managed via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five canonical triage labels are used verbatim: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context layout: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.

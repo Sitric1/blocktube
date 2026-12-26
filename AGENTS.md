@@ -105,7 +105,9 @@ The background sends both raw `storage` and pre-compiled `compiledStorage`.
 `platform/chrome/` and `platform/firefox/` differ: Chrome uses `background.service_worker`,
 Firefox uses `background.scripts` plus `browser_specific_settings.gecko`. Keep both in sync when
 changing permissions, content scripts, or metadata. `firefox_selfhosted` is a third manifest
-variant for the self-distributed `.xpi`.
+variant for the self-distributed `.xpi`. It has its own extension ID (`blocktube@sitric1`) and update
+feed, separate from upstream's, so upstream releases can never replace this fork's build. Keep
+upstream's ID, `update_url` and feed entries out when merging from upstream.
 
 ## Country & Curated-Channel Blocking
 

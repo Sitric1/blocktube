@@ -14,6 +14,9 @@ NEW_VERSION_HASH = sys.argv[3]
 with open('./.updates/ff/updates.json', 'r') as f:
     addons = json.load(f)
 
+with open('./platform/firefox_selfhosted/manifest.json', 'r') as f:
+    ADDON_ID = json.load(f)['browser_specific_settings']['gecko']['id']
+
 
 update_obj = {
     "version": NEW_VERSION.replace('v', ''),
@@ -22,7 +25,7 @@ update_obj = {
 }
 
 
-addons['addons']['blocktube@git']['updates'].insert(0, update_obj)
+addons['addons'][ADDON_ID]['updates'].insert(0, update_obj)
 
 with open('./.updates/ff/updates.json', 'w') as f:
     json.dump(addons, f, indent=2)

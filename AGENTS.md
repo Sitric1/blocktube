@@ -17,6 +17,9 @@ runtime dependencies, no bundler — there is no `package.json`.
 ./tools/build.sh firefox_selfhosted
 ./tools/build.sh                       # no arg: just cleans dist/
 
+# Test (unit tests + package checks; CI runs these on every push to master)
+node --test test/*.test.js
+
 # Lint (ESLint config exists but is not installed locally — run via npx)
 npx eslint src/
 ```

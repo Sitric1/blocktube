@@ -49,8 +49,8 @@
               <input type="radio" name="filter-tab" id="tab-channel-id" aria-controls="channelid-tab-content">
               <label for="tab-channel-id">Channel ID</label>
 
-                <input type="radio" name="filter-tab" id="tab-country" aria-controls="country-tab-content">
-                <label for="tab-country">Country</label>
+              <input type="radio" name="filter-tab" id="tab-country" aria-controls="country-tab-content">
+              <label for="tab-country">Country</label>
 
               <input type="radio" name="filter-tab" id="tab-comment" aria-controls="comment-tab-content">
               <label for="tab-comment">Comment content</label>
@@ -90,16 +90,26 @@
                 </div>
               </section>
 
-                <section id="country-tab-content" class="tab-panel">
-                  <div>
-                    <textarea id="country"></textarea>
-                    <div id="country_resizer" class="cm-resizer"></div>
-                    <div class="blocklist-controls">
-                      <button type="button" id="update_blocklist">Update curated blocklist</button>
-                      <span id="blocklist_status"></span>
-                    </div>
+              <section id="country-tab-content" class="tab-panel">
+                <div id="country_picker" class="country-picker">
+                  <p class="country-hint">Block every channel that gives one of these countries as its location on its About page.</p>
+                  <div id="country_unmatched" class="country-unmatched" hidden>
+                    <p>These entries from your old filter do not match a country, so they block nothing. Choose the country you meant from the list, then remove the entry.</p>
+                    <ul id="country_unmatched_list" class="country-chips" role="list"></ul>
                   </div>
-                </section>
+                  <ul id="country_selected" class="country-chips" role="list" aria-label="Blocked countries"></ul>
+                  <p id="country_none" class="country-hint">No countries blocked.</p>
+                  <input id="country_search" type="search" placeholder="Search countries" aria-label="Search countries" autocomplete="off" />
+                  <div class="country-list">
+                    <ul id="country_list" role="list" aria-label="Countries"></ul>
+                    <p id="country_no_results" class="country-hint" role="status"></p>
+                  </div>
+                </div>
+                <div class="blocklist-controls">
+                  <button type="button" id="update_blocklist">Update curated blocklist</button>
+                  <span id="blocklist_status"></span>
+                </div>
+              </section>
 
               <section id="comment-tab-content" class="tab-panel">
                 <div>
@@ -220,6 +230,8 @@
     <script type="text/javascript" src="cm/javascript.js"></script>
     <script type="text/javascript" src="cm/simple.js"></script>
     <script type="text/javascript" src="cm-syntax.js"></script>
+    <script type="text/javascript" src="../scripts/lib/country-utils.js"></script>
+    <script type="text/javascript" src="country-picker.js"></script>
     <script type="text/javascript" src="options.js"></script>
   </body>
 </html>

@@ -499,3 +499,122 @@ input#import {
   /* Other properties like column-rule can be added */
 }
 }
+
+/* COUNTRY PICKER */
+.country-picker {
+  padding: 1em;
+}
+
+.country-picker [hidden] {
+  display: none;
+}
+
+.country-hint {
+  font-size: small;
+}
+
+.country-hint:empty {
+  display: none;
+}
+
+.country-unmatched {
+  margin-top: 1em;
+  padding: .8em;
+  font-size: small;
+  border: 1px solid var(--red);
+  border-radius: 3px;
+}
+
+.country-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4em;
+  margin: .8em 0 0;
+  padding: 0;
+}
+
+.country-chips li {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  padding-left: .7em;
+  font-size: small;
+  overflow-wrap: anywhere;
+  background: var(--btn-bg);
+  border: 1px solid var(--borders);
+  border-radius: 3px;
+}
+
+.country-chips button {
+  align-self: stretch;
+  min-width: 2em;
+  margin-left: .3em;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.country-chips button:hover {
+  color: var(--white-force);
+  background: var(--red);
+}
+
+.country-picker #country_none {
+  margin-top: .8em;
+}
+
+#country_search {
+  width: 100%;
+  margin-top: .8em;
+  padding-block: .35em;
+}
+
+.country-list {
+  height: 220px;
+  margin-top: .4em;
+  overflow-y: auto;
+  border: 1px solid var(--borders);
+  border-radius: 3px;
+}
+
+.country-list ul {
+  margin: 0;
+  padding: 0;
+}
+
+.country-list .country-hint {
+  padding: .6em;
+}
+
+.country-list label {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  padding: .25em .6em;
+  cursor: pointer;
+}
+
+.country-list label:hover {
+  background: var(--btn-bg-focus);
+}
+
+.blocklist-controls {
+  padding: 1rem;
+  font-size: small;
+  border-top: 1px solid var(--borders);
+}
+
+.blocklist-controls button {
+  margin-right: .5em;
+  padding: .35em .7em;
+  color: var(--white);
+  background: var(--btn-bg);
+  border: 1px solid var(--borders);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.blocklist-controls button:hover {
+  background: var(--btn-bg-focus);
+}

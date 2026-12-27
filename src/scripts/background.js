@@ -12,6 +12,8 @@ const has = Object.prototype.hasOwnProperty;
 // Curated remote channel blocklist + harvested channelId->country cache.
 let remoteBlocklist = { channels: [], fetchedAt: 0 };
 let channelCountryMap = {};
+// Learned country names are in YouTube's display language, usually the browser's.
+const resolveCountry = countryUtils.createCountryResolver(navigator.languages);
 const unicodeBoundry = "[ \n\r\t!@#$%^&*()_\\-=+\\[\\]\\\\\\|;:'\",\\.\\/<>\\?`~:]+";
 const ports = {};
 let enabled = true;
@@ -24,7 +26,8 @@ let storage = {
     channelName: [],
     comment: [],
     title: [],
-    country: [],
+    blockedCountries: [],
+    unmatchedCountries: [],
     vidLength: [null, null],
     javascript: "",
     percentWatchedHide: null
@@ -78,13 +81,11 @@ const utils = {
   },
 
   // Channel IDs to block in addition to the user's own channelId filter:
-  // the curated remote blocklist + channels whose harvested country is in
-  // the user's country filter.
+  // the curated remote blocklist + channels declaring a blocked country.
   extraChannelIds(data) {
     const ids = new Set(remoteBlocklist.channels || []);
-    const countryList = countryUtils.compileCountryList(
-      (data.filterData && data.filterData.country) || []);
-    countryUtils.blockedChannelIdsByCountry(channelCountryMap, countryList)
+    countryUtils.blockedChannelIdsByCountry(
+      channelCountryMap, data.filterData.blockedCountries, resolveCountry)
       .forEach(id => ids.add(id));
     return [...ids];
   },
@@ -190,6 +191,11 @@ chrome.storage.local.get(
   }
   if (data !== undefined && Object.keys(data).length > 0 && data.storageData) {
     storage = data.storageData;
+    // Upgrade from typed country names to country codes.
+    if (has.call(storage.filterData, 'country')) {
+      storage.filterData = countryUtils.migrateCountryFilter(storage.filterData, resolveCountry);
+      chrome.storage.local.set({ storageData: storage });
+    }
   }
   compiledStorage = utils.compileAll(storage);
   if (Object.hasOwn(data, 'enabled')) {

@@ -18,13 +18,19 @@
       channelName: ['// Add your channel name filters below', ''],
       comment: ['// Add your comment filters below', ''],
       title: ['// Add your video title filters below', ''],
-        country: ['// Add your country filters below', ''],
+      blockedCountries: [],
+      unmatchedCountries: [],
     },
     options: {},
     uiPass: '',
   };
 
-    const textAreas = ['title', 'channelName', 'channelId', 'videoId', 'comment', 'country'];
+  const textAreas = ['title', 'channelName', 'channelId', 'videoId', 'comment'];
+
+  const resolveCountry = countryUtils.createCountryResolver(navigator.languages);
+  const countryPicker = createCountryPicker(() => {
+    $('options').dispatchEvent(new Event('change', { bubbles: true }));
+  });
 
   function detectColorScheme(){
     let theme="light";
@@ -74,6 +80,9 @@
     textAreas.forEach((v) => {
       storageData.filterData[v] = multilineToArray(jsEditors[v].getValue());
     });
+
+    Object.assign(storageData.filterData, countryPicker.getValue());
+    delete storageData.filterData.country; // typed names, replaced by the two lists above
 
     const vidLenMin = parseInt($('vidLength_0').value, 10);
     const vidLenMax = parseInt($('vidLength_1').value, 10);
@@ -134,6 +143,10 @@
       const content = get(`filterData.${v}`, [], obj);
       jsEditors[v].setValue(content.join('\n'));
     });
+
+    // Also converts typed countries, from older backups or a not yet upgraded store.
+    countryPicker.setValue(
+      countryUtils.migrateCountryFilter(get('filterData', {}, obj), resolveCountry));
 
     const vidLength = get('filterData.vidLength', [NaN, NaN], obj);
     $('vidLength_0').value         = vidLength[0];

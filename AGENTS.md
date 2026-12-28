@@ -89,8 +89,8 @@ The background sends both raw `storage` and pre-compiled `compiledStorage`.
 ### Storage shape
 
 `storageData` = `{ filterData, options }`. `filterData` holds the per-category filter arrays
-(`videoId`, `channelId`, `channelName`, `comment`, `title`, `vidLength`, `javascript`,
-`percentWatchedHide`); `options` holds booleans (`trending`, `mixes`, `shorts`, `movies`,
+(`videoId`, `channelId`, `channelName`, `comment`, `title`, `blockedCountries`,
+`unmatchedCountries`, `vidLength`, `javascript`, `percentWatchedHide`); `options` holds booleans (`trending`, `mixes`, `shorts`, `movies`,
 `enable_javascript`, …). The `javascript` filter is custom user JS evaluated per video when
 `enable_javascript` is set.
 
@@ -98,6 +98,7 @@ The background sends both raw `storage` and pre-compiled `compiledStorage`.
 
 - `src/ui/options.html` + `options.js` — full options page. Uses a bundled CodeMirror
   (`src/ui/cm/`) as the editor for the JavaScript filter.
+- `src/ui/country-picker.js` - the searchable country list on the Country tab.
 - `src/popup/` — toolbar popup; toggles the global `enabled` flag.
 
 ## Platform manifests
@@ -127,9 +128,10 @@ filtering everywhere (feeds, search, sidebar, and channel-page redirect).
 
 ### Key files
 
-- **`src/scripts/lib/country-utils.js`** — pure helpers: `parseBlocklistText`,
-  `compileCountryList`, `blockedChannelIdsByCountry`, `CHANNEL_ID_RE`. Loaded via
-  `importScripts()` in Chrome background; prepended to `background.scripts` in Firefox manifests.
+- **`src/scripts/lib/country-utils.js`** - pure helpers and the country table: `COUNTRIES`,
+  `createCountryResolver`, `migrateCountryFilter`, `blockedChannelIdsByCountry`,
+  `parseBlocklistText`, `CHANNEL_ID_RE`. Loaded via `importScripts()` in Chrome background;
+  prepended to `background.scripts` in Firefox manifests; loaded by script tag in Options.
 - **`background.js` `extraChannelIds()`** — merges curated list + country-matched channels into
   extra `^id$` regex entries appended in `compileAll`.
 - **`background.js` `fetchRemoteBlocklist()`** — fetches and caches the curated list (24h TTL).
@@ -140,10 +142,15 @@ filtering everywhere (feeds, search, sidebar, and channel-page redirect).
 - **`content_script.js` `harvestCountryFromDom()`** — DOM-scrape fallback on channel About pages;
   `maybeHarvestCountry()` fires on `DOMContentLoaded` + `yt-navigate-finish`.
 
-### Country name format
+### Country codes
 
-Stored as YouTube's "Location" display string (e.g. `Israel`, `United States`), matched
-case-insensitively. No alias table — if YouTube's UI language changes the name, users must update.
+Blocked countries are stored as ISO codes in `filterData.blockedCountries`. `channelCountryMap`
+still holds YouTube's display names, which `createCountryResolver` turns into codes when filters
+are compiled, using English plus the browser's languages.
+
+Older versions stored typed names in `filterData.country`. `migrateCountryFilter` converts them
+on startup, when Options loads and when a backup is imported. Names it cannot match go to
+`filterData.unmatchedCountries`: they block nothing and are shown in Options until removed.
 
 ### Firefox manifest note
 
